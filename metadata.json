@@ -1,0 +1,6 @@
+{
+  "name": "NaviTV Browser",
+  "description": "A web browser optimized for Android TV with D-Pad navigation support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
