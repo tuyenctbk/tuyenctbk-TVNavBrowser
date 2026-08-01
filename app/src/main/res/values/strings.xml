@@ -77,6 +77,8 @@
     <string name="list_hint_open">Press OK to open · Long press to delete</string>
 
     <string name="nav_fullscreen">Fullscreen</string>
+    <string name="settings_page_zoom">Page Zoom (TV readability)</string>
+    <string name="settings_page_zoom_summary">Adjust text and page zoom to make websites easier to read from the couch.</string>
     <string name="settings_auto_fullscreen">Auto Fullscreen</string>
     <string name="settings_auto_fullscreen_summary">Automatically hide the control bar on inactivity when browsing.</string>
     <string name="settings_auto_fullscreen_enabled">Auto Fullscreen: Enabled</string>

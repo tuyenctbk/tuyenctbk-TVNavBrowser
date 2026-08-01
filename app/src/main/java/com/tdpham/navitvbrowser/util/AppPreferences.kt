@@ -79,4 +79,15 @@ object AppPreferences {
             .putBoolean(KEY_AUTO_FULLSCREEN, enabled)
             .apply()
     }
+
+    fun getTextZoom(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt("text_zoom_percent", 100)
+
+    fun setTextZoom(context: Context, zoom: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putInt("text_zoom_percent", zoom)
+            .apply()
+    }
 }

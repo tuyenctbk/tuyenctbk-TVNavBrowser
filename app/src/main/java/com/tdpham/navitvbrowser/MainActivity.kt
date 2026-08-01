@@ -205,7 +205,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (::webView.isInitialized) webView.onResume()
+        if (::webView.isInitialized) {
+            webView.onResume()
+            webView.settings.textZoom = AppPreferences.getTextZoom(this)
+        }
         resetInactivityTimer()
         AdsHelper.onResume()
     }
@@ -344,6 +347,7 @@ class MainActivity : ComponentActivity() {
         settings.displayZoomControls = false
         settings.setSupportZoom(true)
         settings.setNeedInitialFocus(true)
+        settings.textZoom = AppPreferences.getTextZoom(this)
 
         // Core Web Business Improvements
         settings.setSupportMultipleWindows(false)

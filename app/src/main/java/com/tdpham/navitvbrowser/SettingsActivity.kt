@@ -33,6 +33,9 @@ class SettingsActivity : ComponentActivity() {
         val switchBlockEmbeddedAds: Switch = findViewById(R.id.switchBlockEmbeddedAds)
         val switchForceDarkMode: Switch = findViewById(R.id.switchForceDarkMode)
         val switchAutoFullscreen: Switch = findViewById(R.id.switchAutoFullscreen)
+        val btnZoomOut: Button = findViewById(R.id.btnZoomOut)
+        val btnZoomIn: Button = findViewById(R.id.btnZoomIn)
+        val tvZoomValue: android.widget.TextView = findViewById(R.id.tvZoomValue)
 
         etHomepage.setText(AppPreferences.getHomepage(this))
         switchBlockEmbeddedAds.isChecked = AppPreferences.isBlockEmbeddedAdsEnabled(this)
@@ -44,6 +47,27 @@ class SettingsActivity : ComponentActivity() {
                 if (isChecked) R.string.settings_block_ads_enabled else R.string.settings_block_ads_disabled,
                 Toast.LENGTH_SHORT
             ).show()
+        }
+
+        var currentZoom = AppPreferences.getTextZoom(this)
+        tvZoomValue.text = "$currentZoom%"
+
+        btnZoomOut.setOnClickListener {
+            if (currentZoom > 70) {
+                currentZoom -= 10
+                AppPreferences.setTextZoom(this, currentZoom)
+                tvZoomValue.text = "$currentZoom%"
+                FirebaseInitializer.logEvent("settings_zoom_changed", mapOf("zoom" to currentZoom))
+            }
+        }
+
+        btnZoomIn.setOnClickListener {
+            if (currentZoom < 200) {
+                currentZoom += 10
+                AppPreferences.setTextZoom(this, currentZoom)
+                tvZoomValue.text = "$currentZoom%"
+                FirebaseInitializer.logEvent("settings_zoom_changed", mapOf("zoom" to currentZoom))
+            }
         }
 
         switchForceDarkMode.isChecked = AppPreferences.isForceDarkModeEnabled(this)
@@ -65,7 +89,7 @@ class SettingsActivity : ComponentActivity() {
 
         FocusAnimationHelper.applyAll(
             btnSaveHomepage, btnClearHistory, btnClearBookmarks, btnClearCache, etHomepage,
-            switchBlockEmbeddedAds, switchForceDarkMode, switchAutoFullscreen
+            switchBlockEmbeddedAds, switchForceDarkMode, switchAutoFullscreen, btnZoomOut, btnZoomIn
         )
 
         btnSaveHomepage.setOnClickListener {
