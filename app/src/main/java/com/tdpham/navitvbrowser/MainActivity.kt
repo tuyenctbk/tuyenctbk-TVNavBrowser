@@ -1,5 +1,8 @@
 package com.tdpham.navitvbrowser
 
+import com.tdpham.navitvbrowser.update.InAppUpdateController
+import com.tdpham.navitvbrowser.update.InAppUpdateDialogObserver
+
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
@@ -57,6 +60,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+    private var inAppUpdateDialogObserver: InAppUpdateDialogObserver? = null
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     companion object {
         const val EXTRA_URL = "extra_url"
@@ -113,6 +125,13 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateDialogObserver = InAppUpdateDialogObserver(this, inAppUpdateController).also {
+            it.observe()
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         setContentView(R.layout.activity_main)
         overridePendingTransition(R.anim.fade_in, android.R.anim.fade_out)
 
@@ -205,6 +224,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
         if (::webView.isInitialized) {
             webView.onResume()
             webView.settings.textZoom = AppPreferences.getTextZoom(this)
@@ -254,6 +274,8 @@ class MainActivity : ComponentActivity() {
             webView.destroy()
         }
         AdsHelper.onDestroy()
+        inAppUpdateDialogObserver?.dismissDialog()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
         super.onDestroy()
     }
 
@@ -986,5 +1008,15 @@ class MainActivity : ComponentActivity() {
                 isWebViewInputFocused = false
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
     }
 }

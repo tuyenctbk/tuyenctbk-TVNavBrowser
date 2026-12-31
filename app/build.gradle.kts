@@ -1,8 +1,14 @@
+import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
+}
+
+googleServices {
+    missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
 }
 
 android {
@@ -13,8 +19,8 @@ android {
         applicationId = "com.tdpham.navitvbrowser"
         minSdk = 24
         targetSdk = 37
-        versionCode = 13
-        versionName = "1.15.1"
+        versionCode = 14
+        versionName = "1.15.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -49,6 +55,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.play.app.update)
+    implementation(libs.play.app.update.ktx)
     // Core Android
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
