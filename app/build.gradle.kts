@@ -19,8 +19,8 @@ android {
         applicationId = "com.tdpham.navitvbrowser"
         minSdk = 24
         targetSdk = 37
-        versionCode = 14
-        versionName = "1.15.2"
+        versionCode = 15
+        versionName = "1.15.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -55,6 +55,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.android.billing.ktx)
     implementation(libs.play.app.update)
     implementation(libs.play.app.update.ktx)
     // Core Android
